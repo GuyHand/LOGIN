@@ -33,7 +33,7 @@
             $stmt->execute([$username,$email]); 
 
             if($stmt->rowCount() >0){
-                $error[] = "ชื่อผู้ใช้หรืออีเมลนี้มีคนใช้แล้ว";
+                $error[]= "ชื่อผู้ใช้หรืออีเมลนี้มีคนใช้แล้ว";
 
             }
         }
@@ -46,7 +46,7 @@
         $stmt->execute([$username,$fullname,$email,$hashedPassword]);
 
         //ถ้าบันทึกสำเร็จให้เปลี่ยนเส้นทางไปหน้าล็อคอิน
-        header("Location login.php?register=success");
+        header("Location: login.php?register=success");
         exit();
     }
 
@@ -67,58 +67,61 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
 
-   <style>
-    body {
-        background-color: #ffe6f0;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    <style>
+        body {
+            background-color: #f0f8f4; /* สีพื้นหลังเขียวอ่อน */
+            font-family: Arial, sans-serif;
+        }
 
-    .container {
-        max-width: 500px;
-        margin: 0 auto;
-        margin-top: 60px;
-        background-color: #fff0f5;
-        padding: 30px;
-        border-radius: 15px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    }
+        .container {
+            max-width: 500px;
+            margin-top: 50px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+        }
 
-    h2 {
-        text-align: center;
-        color: #d63384;
-        margin-bottom: 25px;
-    }
+        h2 {
+            color: #af4c7dff; /* สีเขียวเข้ม */
+            text-align: center;
+        }
 
-    label {
-        color: #333;
-        font-weight: 500;
-    }
+        .form-label {
+            color: #af4c87ff;
+        }
 
-    input.form-control {
-        background-color: #fff;
-        border: 1px solid #ffb6c1;
-    }
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #af4c9dff;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
 
-    .btn-primary {
-        background-color: #ff69b4;
-        border-color: #ff69b4;
-    }
+        .form-control:focus {
+            border-color: #c781b2ff; /* สีเขียวอ่อนเมื่อโฟกัส */
+            box-shadow: 0 0 5px rgba(199, 81, 164, 0.6);
+        }
 
-    .btn-primary:hover {
-        background-color: #ff85c1;
-        border-color: #ff85c1;
-    }
+        .btn-primary {
+            background-color: #bb66a4ff; /* ปุ่มสีเขียว */
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+        }
 
-    .btn-link {
-        color: #d63384;
-        text-decoration: none;
-    }
+        .btn-primary:hover {
+            background-color: #c781acff;
+        }
 
-    .btn-link:hover {
-        color: #b03060;
-        text-decoration: underline;
-    }
-</style>
+        .btn-link {
+            color: #bb66abff;
+            text-decoration: none;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
     
@@ -144,17 +147,20 @@
     <form action="" method="post">
         <div>
             <label for="username" class="form-label">ชื่อผู้ใช้</label>
-            <input type="text" name="username" id="username" class="form-control" placeholder="ชื่อผู้ใช้" value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?> " required> 
+            <input type="text" name="username" id="username" class="form-control" placeholder="ชื่อผู้ใช้" 
+ value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?> " required> 
         </div>
 
         <div>
             <label for="fullname" class="form-label">ชื่อ-สกุล</label>
-            <input type="text" name="fullname" id="fullname" class="form-control" placeholder="ชื่อ-สกุล"value="<?= isset($_POST['fullname']) ? htmlspecialchars($_POST['fullname']) : '' ?>" required>
+            <input type="text" name="fullname" id="fullname" class="form-control" placeholder="ชื่อ-สกุล"
+value="<?= isset($_POST['fullname']) ? htmlspecialchars($_POST['fullname']) : '' ?>" required>
         </div>
 
         <div>
             <label for="email" class="form-label">อีเมล</label>
-            <input type="text" name="email" id="email" class="form-control" placeholder="อีเมล"value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?> " required>  
+            <input type="text" name="email" id="email" class="form-control" placeholder="อีเมล"
+            value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?> " required>  
         </div>
 
         <div>
